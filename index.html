@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repuestos Electrónicos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fondo animado -->
+    <canvas id="bg-canvas"></canvas>
+
+    <header>
+        <h1>Repuestos Electrónicos</h1>
+        <button id="toggle-cart" class="button">Ver Carrito</button>
+    </header>
+
+    <main>
+        <div class="grid" id="product-list"></div>
+    </main>
+
+    <!-- Carrito -->
+    <div id="cart-section">
+        <h2>Carrito</h2>
+        <ul id="cart-list"></ul>
+        <button id="checkout-btn" class="button">Finalizar Compra</button>
+    </div>
+
+    <!-- Formulario factura -->
+    <div id="invoice-form-container">
+        <div id="invoice-form">
+            <h2>Factura de Compra</h2>
+            <form id="facturaForm">
+                <input type="text" name="cedula" placeholder="Cédula" required>
+                <input type="text" name="nombre" placeholder="Nombre" required>
+                <input type="text" name="apellido" placeholder="Apellido" required>
+                <input type="text" name="direccion" placeholder="Dirección" required>
+                <input type="text" name="ciudad" placeholder="Ciudad" required>
+                <input type="tel" name="telefono" placeholder="Teléfono" required>
+                <input type="email" name="correo" placeholder="Correo electrónico" required>
+                <button type="submit" class="button">Generar Factura</button>
+            </form>
+            <button id="close-form" class="button">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Factura -->
+    <div id="factura-display">
+        <h2>Factura Generada</h2>
+        <div id="factura-content"></div>
+        <button id="close-factura" class="button">Cerrar</button>
+    </div>
+
+    <!-- EMAILJS (SIEMPRE PRIMERO) -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+            emailjs.init("bvzFeSPjP5EEuXBQj");
+        })();
+    </script>
+
+    <!-- SU SCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

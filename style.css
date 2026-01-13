@@ -1,0 +1,304 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* FONDO ANIMADO */
+canvas#bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* CABECERA */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    background: linear-gradient(90deg, #0f3460, #16213e);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.7);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 36px;
+    background: linear-gradient(90deg, #00f2fe, #ff2e63, #00f2fe);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 6s linear infinite;
+    letter-spacing: 2px;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0%;}
+    100% { background-position: 200%;}
+}
+
+/* BOTON CARRITO */
+header .button {
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff2e63, #00f2fe);
+    background-size: 200%;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,46,99,0.5), 0 0 30px rgba(0,242,254,0.5);
+    transition: 0.3s;
+}
+
+header .button:hover {
+    transform: scale(1.1);
+    background-position: 100%;
+    box-shadow: 0 0 25px #00f2fe, 0 0 50px #ff2e63;
+}
+
+/* GRID PRODUCTOS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+/* TARJETA PRODUCTO */
+.card {
+    background: #12121f;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,242,254,0.3), 0 0 30px rgba(255,46,99,0.2);
+    transition: transform 0.5s, box-shadow 0.5s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, rgba(0,242,254,0.1), rgba(255,46,99,0.1));
+    animation: rotate 12s linear infinite;
+    z-index: 0;
+    filter: blur(40px);
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+}
+
+.card:hover {
+    transform: rotateY(10deg) scale(1.08);
+    box-shadow: 0 0 20px #00f2fe, 0 0 40px #ff2e63;
+}
+
+.card h3, .card p, .card button {
+    position: relative;
+    z-index: 1;
+}
+
+.card h3 {
+    font-size: 20px;
+    color: #00f2fe;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.card:hover h3 {
+    color: #ff2e63;
+}
+
+.card p {
+    font-size: 14px;
+    color: #cfcfcf;
+    margin-bottom: 10px;
+}
+
+.card p.price {
+    color: #ff2e63;
+    font-weight: bold;
+    font-size: 16px;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.card p.price:hover {
+    transform: scale(1.2);
+    color: #00f2fe;
+}
+
+/* BOTONES TARJETA */
+.card .button {
+    background: linear-gradient(90deg, #ff2e63, #00f2fe, #ff2e63);
+    background-size: 200%;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 35px;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(255,46,99,0.5), 0 0 40px rgba(0,242,254,0.5);
+    transition: transform 0.3s, box-shadow 0.3s, background-position 1s;
+}
+
+.card .button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #00f2fe, 0 0 50px #ff2e63;
+    background-position: 100%;
+}
+
+/* CARRITO FLOTANTE */
+#cart-section {
+    position: fixed;
+    top: 20px;
+    right: -350px;
+    width: 300px;
+    max-height: 80vh;
+    background: #1a1a2e;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(0,0,0,0.8);
+    overflow-y: auto;
+    z-index: 999;
+    transition: right 0.5s;
+}
+
+#cart-section.show {
+    right: 20px;
+}
+
+#cart-section h2 {
+    color: #00f2fe;
+    margin-bottom: 15px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+#cart-list li {
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #e0e0e0;
+}
+
+#checkout-btn {
+    display: block;
+    margin: 15px auto 0 auto;
+    background: linear-gradient(90deg, #00f2fe, #ff2e63);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 0 25px #00f2fe, 0 0 40px #ff2e63;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#checkout-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px #ff2e63, 0 0 50px #00f2fe;
+}
+
+/* FORMULARIO FACTURA */
+#invoice-form-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#invoice-form {
+    background: #1a1a2e;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #00f2fe, 0 0 50px #ff2e63;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: popup 0.4s ease-out;
+}
+
+@keyframes popup {
+    0% { transform: scale(0.5); opacity: 0;}
+    100% { transform: scale(1); opacity: 1;}
+}
+
+#invoice-form h2 {
+    color: #00f2fe;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00f2fe, 0 0 20px #ff2e63;
+}
+
+#invoice-form input {
+    width: 80%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#invoice-form input:focus {
+    box-shadow: 0 0 15px #00f2fe, 0 0 25px #ff2e63;
+    transform: scale(1.02);
+}
+
+#invoice-form .button {
+    margin-top: 15px;
+}
+
+/* FACTURA MOSTRADA */
+#factura-display {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#factura-content {
+    background: #12121f;
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: left;
+    box-shadow: 0 0 25px #00f2fe, 0 0 40px #ff2e63;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+        padding: 20px;
+    }
+}
